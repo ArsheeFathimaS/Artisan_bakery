@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Page!</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Inline CSS for the logout button */
+        #logout-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #8B4513; /* Brown color */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        #logout-button:hover {
+            background-color: #A0522D; /* Darker brown on hover */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a id="home-link" href="csslayout.html">Home</a></li>
+                <li><a id="menu-link" href="menu.html">Menu</a></li>
+                <li class="mobile"><a href="locations.html">Locations</a></li>
+                <li class="mobile"><a href="contact.html">Contact</a></li>
+                <li class="logo"><a href="csslayout.html"></a></li>
+                <li class="desktop" id="locations-link"><a href="locations.html">Locations</a></li>
+                <li class="desktop" id="contact-link"><a href="cart.html">Cart</a></li>
+                <li>
+                    <select id="language-select" class="dropdown">
+                        <option value="en">English</option>
+                        <option value="ar">Arabic</option>
+                        <option value="ta">Tamil</option>
+                    </select>
+                </li>
+            </ul>
+        </nav>
+        <!-- Logout button -->
+        <button id="logout-button" onclick="window.location.href='login.html'">Log Out</button>
+        <h1 id="welcome-text">Welcome to Artisan Bakery</h1>
+    </header>
+    <section class="features">
+        <figure>
+            <img src="images/bread.jpg" alt="Amazing freshly baked bread">
+            <figcaption id="bread-text">Freshly baked bread</figcaption>
+        </figure>
+        <figure>
+            <img src="images/coffee.jpg" alt="Amazing freshly baked coffee">
+            <figcaption id="coffee-text">Home Roasted Coffee</figcaption>
+        </figure>
+        <figure>
+            <img src="images/goods.jpg" alt="home goods">
+            <figcaption id="goods-text">market goods</figcaption>
+        </figure>
+    </section>
+    <footer>
+        <span id="address-text">Polpaya Mana, Tazhekkod, Kozhikode, Kerala</span> 673004, IL . 999-999-9999 . f@sna.com
+    </footer>
+
+    <script>
+        // Language translation logic
+        const translations = {
+            "en": {
+                "home": "Home",
+                "menu": "Menu",
+                "locations": "Locations",
+                "contact": "Contact",
+                "welcome": "Welcome to Artisan Bakery",
+                "bread": "Freshly baked bread",
+                "coffee": "Home Roasted Coffee",
+                "goods": "market goods",
+                "address": "Polpaya Mana, Tazhekkod, Kozhikode, Kerala" // English address
+            },
+            "ar": {
+                "home": "الصفحة الرئيسية",
+                "menu": "القائمة",
+                "locations": "المواقع",
+                "contact": "اتصل بنا",
+                "welcome": "مرحبا بكم في مخبز آرتيسان",
+                "bread": "خبز طازج",
+                "coffee": "قهوة محمصة منزلية",
+                "goods": "بضائع السوق",
+                "address": "بولبايا مانا، تازهكود، كوزيكود، كيرالا" // Arabic address
+            },
+            "ta": {
+                "home": "முகப்பு",
+                "menu": "மெனு",
+                "locations": "இடங்கள்",
+                "contact": "தொடர்பு",
+                "welcome": "ஆர்டிசன் பேக்கரிக்கு வரவேற்கிறோம்",
+                "bread": "புதிதாக தயாரித்த ரொட்டி",
+                "coffee": "வீட்டில் வறுத்த காபி",
+                "goods": "சந்தை பொருட்கள்",
+                "address": "பொல்பாயா மனா, தாழேக்கோடு, கோழிக்கோடு, கேரளா" // Tamil address
+            }
+        };
+
+        document.getElementById("language-select").addEventListener("change", function() {
+            const selectedLang = this.value;
+            
+            // Update navigation links
+            document.getElementById("home-link").textContent = translations[selectedLang].home;
+            document.getElementById("menu-link").textContent = translations[selectedLang].menu;
+            document.getElementById("locations-link").textContent = translations[selectedLang].locations;
+            document.getElementById("contact-link").textContent = translations[selectedLang].contact;
+            document.getElementById("welcome-text").textContent = translations[selectedLang].welcome;
+
+            // Update feature captions
+            document.getElementById("bread-text").textContent = translations[selectedLang].bread;
+            document.getElementById("coffee-text").textContent = translations[selectedLang].coffee;
+            document.getElementById("goods-text").textContent = translations[selectedLang].goods;
+
+            // Update footer address
+            document.getElementById("address-text").textContent = translations[selectedLang].address;
+        });
+    </script>
+
+    <script>
+        // Keyboard navigation logic
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "ArrowLeft") {
+                // Navigate to previous page
+                window.location.href = "contact.html"; // Change based on current page
+            } 
+            else if (event.key === "ArrowRight") {
+                // Navigate to next page
+                window.location.href = "menu.html"; // Change based on current page
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Artisan Bakery</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #8B4513;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .cart-items {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .cart-item {
+            background-color: #F5F5DC;
+            padding: 10px;
+            margin: 10px auto;
+            border-radius: 5px;
+            width: 80%;
+            max-width: 400px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .cart-item p {
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .cart-item .price {
+            color: #8B4513;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-controls button {
+            background-color: #5C4033;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .quantity-controls span {
+            font-weight: bold;
+        }
+
+        .delivery-details, .coupon-code, .tip-options, .payment-options {
+            margin: 20px auto;
+            width: 80%;
+            max-width: 400px;
+            text-align: left;
+        }
+
+        .delivery-details input, .coupon-code input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .tip-options button {
+            background-color: #5C4033;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .payment-options button {
+            background-color: #5C4033;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #8B4513;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Black text for specific headings */
+        .delivery-details h2, .coupon-code h2, .tip-options h2, .payment-options h2 {
+            color: black;
+        }
+
+        /* Coupon applied message */
+        .coupon-applied {
+            color: green;
+            font-weight: bold;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Order confirmation */
+        .order-confirmation {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .order-confirmation .tick {
+            font-size: 48px;
+            color: green;
+        }
+
+        .order-confirmation p {
+            font-size: 24px;
+            font-weight: bold;
+            color: green;
+        }
+
+        .ordered-items {
+            margin: 20px auto;
+            width: 80%;
+            max-width: 400px;
+            text-align: left;
+        }
+
+        .ordered-items h2 {
+            color: black;
+        }
+
+        .ordered-items ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ordered-items ul li {
+            background-color: #F5F5DC;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a id="home-link" href="csslayout.html">Home</a></li>
+                <li><a id="menu-link" href="menu.html">Menu</a></li>
+                <li><a href="csslayout.html"><img src="images/logo.png" alt="Artisan Bakery Logo" style="height:50px;"></a></li>
+                <li><a id="locations-link" href="locations.html">Locations</a></li>
+                <li><a id="contact-link" href="cart.html">Cart</a></li>
+            </ul>
+        </nav>
+        <h1>Your Cart</h1>
+    </header>
+
+    <!-- Cart Items Container -->
+    <div class="cart-items" id="cartItems"></div>
+
+    <!-- Delivery Details -->
+    <div class="delivery-details">
+        <h2>Delivery Details</h2>
+        <input type="text" id="deliveryAddress" placeholder="Enter Delivery Address" required>
+        <input type="tel" id="contactNumber" placeholder="Enter Contact Number" required>
+    </div>
+
+    <!-- Coupon Code -->
+    <div class="coupon-code">
+        <h2>Apply Coupon Code</h2>
+        <input type="text" id="couponCode" placeholder="Enter Coupon Code">
+        <button onclick="applyCoupon()">Apply</button>
+        <div id="couponAppliedMessage" class="coupon-applied">Coupon Applied!</div>
+    </div>
+
+    <!-- Tip Options -->
+    <div class="tip-options">
+        <h2>Delivery Partner Tip</h2>
+        <button onclick="addTip(2)">$2</button>
+        <button onclick="addTip(4)">$4</button>
+        <button onclick="addTip(6)">$6</button>
+        <button onclick="addCustomTip()">Custom Tip</button>
+    </div>
+
+    <!-- Total and Order Button -->
+    <div class="payment-options">
+        <h2>Total: $<span id="totalAmount">0.00</span></h2>
+        <button onclick="placeOrder()">Order</button>
+    </div>
+
+    <!-- Order Confirmation -->
+    <div class="order-confirmation" id="orderConfirmation" style="display: none;">
+        <div class="tick">✔</div>
+        <p>Order Placed!</p>
+    </div>
+
+    <!-- Ordered Items -->
+    <div class="ordered-items" id="orderedItems" style="display: none;">
+        <h2>Your Order</h2>
+        <ul id="orderedItemsList"></ul>
+    </div>
+
+    <footer>
+        <p>123 Main Street, Kozhikode | Contact: 999-999-9999 | Email: f@sna.com</p>
+    </footer>
+
+    <script>
+        let tipAmount = 0; // Variable to store the tip amount
+
+        // Function to display cart items
+        function displayCartItems() {
+            const cartItemsContainer = document.getElementById("cartItems");
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
+            } else {
+                cartItemsContainer.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item" id="item-${index}">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div>
+                            <p>${item.name}</p>
+                            <p class="price">$${item.price}</p>
+                            <div class="quantity-controls">
+                                <button onclick="updateQuantity(${index}, -1)">-</button>
+                                <span>${item.quantity || 1}</span>
+                                <button onclick="updateQuantity(${index}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join("");
+            }
+            updateTotal();
+        }
+
+        // Function to update item quantity
+        function updateQuantity(index, change) {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            if (cart[index]) {
+                cart[index].quantity = (cart[index].quantity || 1) + change;
+                if (cart[index].quantity < 1) {
+                    // Remove the item from the cart if quantity is 0
+                    cart.splice(index, 1);
+                }
+                localStorage.setItem("cart", JSON.stringify(cart));
+                displayCartItems();
+            }
+        }
+
+        // Function to calculate and update the total
+        function updateTotal() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let total = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+            total += tipAmount; // Add tip to the total
+            document.getElementById("totalAmount").textContent = total.toFixed(2);
+        }
+
+        // Function to apply coupon code
+        function applyCoupon() {
+            const couponCode = document.getElementById("couponCode").value;
+            if (couponCode) {
+                document.getElementById("couponAppliedMessage").style.display = "block";
+                alert(`Coupon code "${couponCode}" applied!`); // Replace with actual coupon logic
+            }
+        }
+
+        // Function to add tip
+        function addTip(amount) {
+            tipAmount = amount; // Set the tip amount
+            updateTotal(); // Update the total with the tip
+            alert(`Added $${amount} tip!`);
+        }
+
+        // Function to add custom tip
+        function addCustomTip() {
+            const customTip = parseFloat(prompt("Enter custom tip amount:"));
+            if (!isNaN(customTip) && customTip > 0) {
+                tipAmount = customTip; // Set the custom tip amount
+                updateTotal(); // Update the total with the custom tip
+                alert(`Added $${customTip} tip!`);
+            } else {
+                alert("Please enter a valid tip amount.");
+            }
+        }
+
+        // Function to place the order
+        function placeOrder() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            if (cart.length === 0) {
+                alert("Your cart is empty. Add items to place an order.");
+                return;
+            }
+
+            // Show order confirmation
+            document.getElementById("orderConfirmation").style.display = "block";
+
+            // Display ordered items
+            const orderedItemsList = document.getElementById("orderedItemsList");
+            orderedItemsList.innerHTML = cart.map(item => `
+                <li>${item.name} - $${item.price} x ${item.quantity || 1}</li>
+            `).join("");
+            document.getElementById("orderedItems").style.display = "block";
+
+            // Clear the cart
+            localStorage.removeItem("cart");
+            displayCartItems(); // Refresh the cart display
+        }
+
+        // Display cart items when the page loads
+        displayCartItems();
+    </script>
+</body>
+</html>

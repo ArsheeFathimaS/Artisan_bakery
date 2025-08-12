@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisan Bakery - Menu</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Form Styles */
+        #diabeticForm {
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgb(221, 190, 157);
+            border-radius: 10px;
+            width: 80%;
+            max-width: 600px;
+            text-align: center;
+        }
+        #diabeticForm h2 {
+            margin-bottom: 20px;
+        }
+        #diabeticForm label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        #diabeticForm input, #diabeticForm select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        #diabeticForm button {
+            background-color: #5C4033;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Recommended Items Container */
+        #recommendedItemsContainer {
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgb(221, 190, 157);
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            text-align: center;
+        }
+        .recommended-item {
+            background-color: white;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            display: inline-block;
+            width: 200px;
+        }
+        .recommended-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .recommended-item p {
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .recommended-item button {
+            background-color: #5C4033;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a id="home-link" href="csslayout.html">Home</a></li>
+                <li><a id="menu-link" href="menu.html">Menu</a></li>
+                <li><a href="csslayout.html"><img src="images/logo.png" alt="Artisan Bakery Logo" style="height:50px;"></a></li>
+                <li><a id="locations-link" href="locations.html">Locations</a></li>
+                <li><a id="contact-link" href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+        <h1>Our Menu </h1>
+    </header>
+
+    <!-- Buttons for Sugar, Sugar Less, Diabetic, and Drinks -->
+    <div style="text-align: center; margin: 20px;">
+        <button 
+            style="background-color: #5C4033; color: white; padding: 10px 20px; border: none; border-radius: 5px; margin: 5px; cursor: pointer;" 
+            onclick="showItems('sugar')">
+            Sugar
+        </button>
+        <button 
+            style="background-color: #5C4033; color: white; padding: 10px 20px; border: none; border-radius: 5px; margin: 5px; cursor: pointer;" 
+            onclick="showItems('sugarLess')">
+            Sugar Less
+        </button>
+        <button 
+            style="background-color: #5C4033; color: white; padding: 10px 20px; border: none; border-radius: 5px; margin: 5px; cursor: pointer;" 
+            onclick="showItems('diabetic')">
+            Diabetic
+        </button>
+        <button 
+            style="background-color: #5C4033; color: white; padding: 10px 20px; border: none; border-radius: 5px; margin: 5px; cursor: pointer;" 
+            onclick="showItems('drinks')">
+            Drinks
+        </button>
+    </div>
+
+    <!-- Items Container -->
+    <div id="itemsContainer" style="text-align: center; margin: 20px;"></div>
+
+    <!-- Nutritional Information Text -->
+    <p style="text-align: center; color: #8B4513; font-weight: bold; margin-top: 20px;">
+        Click on the image to know about the nutritional value.
+    </p>
+
+    <!-- Diabetic Patient Form -->
+    <form id="diabeticForm">
+        <h2>Diabetic Patient Suggestions</h2>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" required>
+        <label for="gender">Gender:</label>
+        <select id="gender" name="gender" required>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+        </select>
+        <label for="condition">Select Condition:</label>
+        <select id="condition" name="condition" required>
+            <option value="Pre-Diabetic">Pre-Diabetic</option>
+            <option value="Mild Diabetes">Mild Diabetes</option>
+            <option value="Moderate Diabetes">Moderate Diabetes</option>
+            <option value="Severe Diabetes">Severe Diabetes</option>
+        </select>
+        <button type="submit">Get Recommendations</button>
+    </form>
+
+    <!-- Recommended Items Container -->
+    <div id="recommendedItemsContainer"></div>
+
+    <footer>
+        <p>Polpaya Mana, Tazhekkod, Kozhikode, Kerala | Contact: 999-999-9999 | Email: f@sna.com</p>
+    </footer>
+
+    <script>
+        // Function to generate a random price between $5 and $20
+        function getRandomPrice() {
+            return (Math.random() * (20 - 5) + 5).toFixed(2);
+        }
+
+        // Function to generate a random rating between 1 and 5
+        function getRandomRating() {
+            return (Math.random() * (5 - 1) + 1).toFixed(1);
+        }
+
+        // Function to show items based on button clicked
+        function showItems(category) {
+            const itemsContainer = document.getElementById("itemsContainer");
+            let items = [];
+
+            if (category === "sugar") {
+                items = [
+                    { name: "Chocolate Cake", image: "images/chocolatecake.jpg", link: "click/chocolate-cake.html", price: getRandomPrice(), rating: getRandomRating() },
+                    { name: "Blueberry Muffin", image: "images/blueberry muffin.jpg", link: "click/blueberry-muffin.html", price: getRandomPrice(), rating: getRandomRating() },
+                    { name: "Caramel Tart", image: "images/caramel tart.jpg", link: "click/caramel-tart.html", price: getRandomPrice(), rating: getRandomRating() }
+                ];
+            } else if (category === "sugarLess") {
+                items = [
+                    { name: "Almond Biscotti", image: "images/almond biscotti.jpg", link: "click/almond-biscotti.html", price: getRandomPrice(), rating: getRandomRating() },
+                    { name: "Oatmeal Cookie", image: "images/oatmeal cookie.jpg", link: "click/oatmeal-cookie.html", price: getRandomPrice(), rating: getRandomRating() },
+                    { name: "Whole Wheat Bread", image: "images/whole wheat bread.jpg", link: "click/whole-wheat-bread.html", price: getRandomPrice(), rating: getRandomRating() }
+                ];
+            } else if (category === "diabetic") {
+                items = [
+                    { name: "Sugar-Free Brownie", image: "images/Sugar-Free Brownie.jpg", link: "click/sugar-free-brownie.html", price: getRandomPrice(), rating: getRandomRating() },
+                    { name: "Low-GI Granola Bar", image: "images/Low-GI Granola Bar.jpg", link: "click/granola-bar.html", price: getRandomPrice(), rating: getRandomRating() },
+                    { name: "Stevia-Sweetened Cheesecake", image: "images/Stevia-Sweetened Cheesecake.jpg", link: "click/cheesecake.html", price: getRandomPrice(), rating: getRandomRating() }
+                ];
+            } else if (category === "drinks") {
+                items = [
+                    { name: "Cappuccino", image: "images/cappuccino.jpg", link: "cappuccino.html", price: getRandomPrice(), rating: getRandomRating() },
+                    { name: "Chocolate Milkshake", image: "images/chocolate-milkshake.jpg", link: "chocolate-milkshake.html", price: getRandomPrice(), rating: getRandomRating() },
+                    { name: "Strawberry Milkshake", image: "images/strawberry-milkshake.jpg", link: "strawberry-milkshake.html", price: getRandomPrice(), rating: getRandomRating() },
+                    { name: "Vanilla Milkshake", image: "images/vanilla-milkshake.jpg", link: "vanilla-milkshake.html", price: getRandomPrice(), rating: getRandomRating() }
+                ];
+            }
+
+            // Display items
+            itemsContainer.innerHTML = items.map(item => `
+                <div style="background-color: #F5F5DC; padding: 10px; margin: 10px; border-radius: 5px; display: inline-block; width: 200px;">
+                    <a href="${item.link}" style="text-decoration: none; color: inherit;">
+                        <img src="${item.image}" alt="${item.name}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 5px;">
+                        <p style="margin: 10px 0; font-weight: bold;">${item.name}</p>
+                        <p style="margin: 5px 0; color: #8B4513;">$${item.price}</p>
+                        <p style="margin: 5px 0; color: #FFD700;">
+                            ${"★".repeat(Math.floor(item.rating))}${"☆".repeat(5 - Math.floor(item.rating))}
+                        </p>
+                    </a>
+                    <button 
+                        id="btn-${item.name.replace(/\s+/g, '-')}" 
+                        style="background-color: #5C4033; color: white; padding: 5px 10px; border: none; border-radius: 5px; cursor: pointer;"
+                        onclick="addToCart('${item.name}', '${item.image}', '${item.price}', 'btn-${item.name.replace(/\s+/g, '-')}')">
+                        Add to Cart
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        // Function to handle form submission
+        document.getElementById("diabeticForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            const condition = document.getElementById("condition").value;
+            showRecommendedItems(condition);
+        });
+
+        // Function to show recommended items based on condition
+        function showRecommendedItems(condition) {
+            const recommendedItemsContainer = document.getElementById("recommendedItemsContainer");
+            let recommendedItems = [];
+
+            if (condition === "Pre-Diabetic") {
+                recommendedItems = [
+                    { name: "Whole Wheat Bread", image: "images/whole wheat bread.jpg", price: getRandomPrice() },
+                    { name: "Almond Biscotti", image: "images/almond biscotti.jpg", price: getRandomPrice() },
+                    { name: "Oatmeal Cookies", image: "images/oatmeal cookie.jpg", price: getRandomPrice() },
+                    { name: "Low-GI Granola Bar", image: "images/Low-GI Granola Bar.jpg", price: getRandomPrice() }
+                ];
+            } else if (condition === "Mild Diabetes") {
+                recommendedItems = [
+                    { name: "Sugar-Free Brownie", image: "images/Sugar-Free Brownie.jpg", price: getRandomPrice() },
+                    { name: "Whole Wheat Bread", image: "images/whole wheat bread.jpg", price: getRandomPrice() },
+                    { name: "Oatmeal Cookies", image: "images/oatmeal cookie.jpg", price: getRandomPrice() },
+                    { name: "Stevia-Sweetened Cheesecake", image: "images/Stevia-Sweetened Cheesecake.jpg", price: getRandomPrice() }
+                ];
+            } else if (condition === "Moderate Diabetes") {
+                recommendedItems = [
+                    { name: "Stevia-Sweetened Cheesecake", image: "images/Stevia-Sweetened Cheesecake.jpg", price: getRandomPrice() },
+                    { name: "Low-GI Granola Bar", image: "images/Low-GI Granola Bar.jpg", price: getRandomPrice() },
+                    { name: "Almond Biscotti", image: "images/almond biscotti.jpg", price: getRandomPrice() },
+                    { name: "Sugar-Free Brownie", image: "images/Sugar-Free Brownie.jpg", price: getRandomPrice() }
+                ];
+            } else if (condition === "Severe Diabetes") {
+                recommendedItems = [
+                    { name: "Whole Wheat Bread", image: "images/whole wheat bread.jpg", price: getRandomPrice() },
+                    { name: "Sugar-Free Brownie", image: "images/Sugar-Free Brownie.jpg", price: getRandomPrice() },
+                    { name: "Stevia-Sweetened Cheesecake", image: "images/Stevia-Sweetened Cheesecake.jpg", price: getRandomPrice() },
+                    { name: "Low-GI Granola Bar", image: "images/Low-GI Granola Bar.jpg", price: getRandomPrice() }
+                ];
+            }
+
+            // Display recommended items
+            recommendedItemsContainer.innerHTML = recommendedItems.map(item => `
+                <div class="recommended-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <p>${item.name}</p>
+                    <p>$${item.price}</p>
+                    <button 
+                        onclick="addToCart('${item.name}', '${item.image}', '${item.price}', 'btn-${item.name.replace(/\s+/g, '-')}')">
+                        Add to Cart
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        // Function to handle Add to Cart
+        function addToCart(itemName, itemImage, itemPrice, buttonId) {
+            // Get the current cart from localStorage
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            // Add the new item to the cart
+            cart.push({ name: itemName, image: itemImage, price: itemPrice });
+
+            // Save the updated cart back to localStorage
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            // Change the button text to "Item Added"
+            const button = document.getElementById(buttonId);
+            if (button) {
+                button.textContent = "Item Added";
+                button.style.backgroundColor = "#8B4513"; // Change button color
+                button.disabled = true; // Disable the button
+            }
+
+            // Update the cart count
+            updateCartCount();
+        }
+
+        // Function to update the cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const cartCount = document.getElementById("cart-count");
+            cartCount.textContent = cart.length;
+        }
+
+        // Initialize cart count when the page loads
+        updateCartCount();
+    </script>
+</body>
+</html>
