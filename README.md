@@ -22,11 +22,8 @@ A clean, responsive bakery website that demonstrates **Ben Shneiderman’s 8 Gol
 
 - **Home** — Hero banner, featured items, quick CTAs
 - **Menu** — Categorized items (breads, pastries, cakes), prices, tags (veg/eggless)
-- **About** — Story, values, hygiene and process highlights
-- **Contact / Order** — Address, map, timings, form to enquire/place a custom order
+- **Cart** — checkout, tips, billing, delivery
 - **Footer** — Links, social, email, phone, opening hours
-
-*(Adjust the list above to match your actual pages.)*
 
 ---
 
@@ -134,14 +131,6 @@ Artisan_bakery/
 
 ---
 
-## 🧪 Testing (Manual)
-
-- Validate HTML/CSS using W3C validators.  
-- Test on Chrome, Firefox, Safari, Edge.  
-- Test on iOS Safari and Android Chrome (small, medium, large viewports).  
-- Try keyboard‑only navigation and screen reader quick scan.
-
----
 
 ## 📸 Screenshots
 
@@ -157,12 +146,6 @@ Contributions, issues, and feature requests are welcome!
 2. Create a branch (`feat/new-section`)  
 3. Commit changes (`git commit -m "Add new section"`)  
 4. Push and open a Pull Request
-
----
-
-## 📝 License
-
-This project is licensed under the **MIT License**. See `LICENSE` for details.
 
 ---
 
