@@ -145,13 +145,8 @@ Artisan_bakery/
 
 ## 📸 Screenshots
 
-> Add screenshots or a short GIF here to showcase the UI and micro‑interactions.
-
-```
-/assets/img/screenshots/home.png
-/assets/img/screenshots/menu.png
-/assets/img/screenshots/contact.png
-```
+### 🏠 Home Page
+![Home Page](screenshots/home.png)  ### 📋 Menu Page![Menu Page](screenshots/menu.png)  ### 🛒 Cart Page![Cart Page](screenshots/cart.png)
 
 ---
 
